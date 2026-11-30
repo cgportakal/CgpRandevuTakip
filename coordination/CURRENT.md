@@ -3,19 +3,25 @@
 **Son güncelleme:** 2026-11-30 (UTC+3)
 **Son commit:** Güncel hash için `git log -1 --oneline` (bu dosya commit edildikçe değişir)
 **Dal:** `master` (origin ile eşit)
-**Durum:** **1.11.2 yayına hazır** — denetim raporu güvenlik yaması (Setup-only).
+**Durum:** **1.11.2 yayında** — denetim raporu güvenlik yaması (Setup-only).
 **440/440** .NET testi; web `next build`; mobil `tsc`; web Playwright; masaüstü
-1.11.0 manuel UAT; Samsung S21 Maestro UAT. Kurulu sürüm **1.11.1**.
+1.11.0 manuel UAT; Samsung S21 Maestro UAT. Yayınlanan sürüm **1.11.2**; bu makinede
+kurulu sürüm **1.11.1**.
 Kalan: **iOS UAT**; online barındırma ertelendi.
 
 ## Bu turda tamamlanan
 
-- **1.11.2 güvenlik yaması (yayına hazır):** Denetim raporu (`AuditActivity`) yalnızca
+- **1.11.2 güvenlik yaması (yayınlandı):** Denetim raporu (`AuditActivity`) yalnızca
   Yönetici'ye açık. `ReportService` Admin olmayan kullanıcıda `AuditActivity` üretmiyor (API ve
   yerel yol aynı); masaüstü, web ve mobil rapor türü listelerinden "Denetim" gizlendi. Denetim
   Kaydı sayfası zaten yalnızca Admin'e açıktı. Sürüm dosyaları, `version-policy.json`, README,
   CHANGELOG ve [docs/49](docs/49_Guvenlik_Yamasi_1.11.2.md) güncellendi. Test: Sekreter ve
   Görüşmeci için 2 yeni vaka; toplam 440/440.
+- **1.11.2 yayını:** `v1.11.2` GitHub Release (Setup-only, ~67,2 MB; SHA256
+  `5661f0f3…`). Assetler: Setup, Dev.cer, SHA256SUMS, version-policy
+  (`latestDesktopVersion/latestWebVersion: 1.11.2`). İlk Release denemesi `.iss` içindeki sabit
+  sürüm yüzünden durdu; `Kurulum-Olustur.ps1` artık `-Version` değerini Inno Setup'a
+  `MyAppVersion` olarak geçiriyor ve etiket yeniden oluşturuldu.
 
 - **1.11.1 yayını:** `v1.11.1` GitHub Release (Setup-only). Assetler: Setup (~67,2 MB),
   Dev.cer, SHA256SUMS, version-policy (`latestDesktopVersion/latestWebVersion: 1.11.1`).
@@ -250,7 +256,7 @@ node scripts/bootstrap.mjs --check      # eksik varsa: --install
 node coordination/lock.mjs status       # boşsa kendi kilidini al
 ```
 
-**Yayın:** `v1.11.2` hazır (Setup-only; son portable **1.11.0**). Uygulamayı denemek için
+**Yayın:** `v1.11.2` yayında (Setup-only; son portable **1.11.0**). Uygulamayı denemek için
 GitHub Releases → `CGP-RandevuTakip-1.11.2-Setup.exe` (veya son portable `1.11.0` ZIP);
 kaynaktan çalıştırmak için:
 
@@ -273,7 +279,7 @@ npx expo start
 İlk API açılışında `POST /v1/auth/setup` ile yönetici oluşturulur; yerel veritabanı ve sırlar
 repoda değildir. Yedekleme davranışı: [docs/43](docs/43_Yedekleme_ve_Geri_Yukleme.md).
 
-**Sıradaki işin devri:** 1.11.2 güvenlik yaması yayına hazır; masaüstü, web ve mobil aynı
+**Sıradaki işin devri:** 1.11.2 güvenlik yaması yayınlandı; masaüstü, web ve mobil aynı
 API’yi kullanıyor. Sıradaki iş **iOS UAT** — macOS + Xcode + EAS dev build gerekir; çevrimdışı
 kuyruk, SignalR canlı olay ve push doğrulanmalı. Ardından online barındırma (ertelendi, Oracle
 Always Free İstanbul araştırıldı) ve istenirse mağaza AAB derlemesi.
@@ -418,8 +424,8 @@ dotnet test CgpRandevuTakip.sln -c Release
 
 Bu dal: yerel **440/440** test (343 uygulama + 79 masaüstü/VM + 16 API + 2 UI), web build ve
 mobil `tsc` başarılı. API UAT: 1.082 randevu; web Playwright geçti.
-Master CI ✅; **Release v1.11.2** etiketi bu PR merge edildikten sonra oluşturulacak.
-Son release: **1.11.1** (Setup-only; yeni yama 1.11.2). Son portable: **1.11.0**.
+Master CI ✅ ve **Release v1.11.2** ✅ (tag `v1.11.2`; Setup asseti ve SHA256 doğrulandı).
+Son release: **1.11.2** (Setup-only). Son portable: **1.11.0**.
 Android emülatör ve **Samsung S21 gerçek cihaz UAT** tamamlandı; iOS Mac bekliyor.
 Dependabot picomatch uyarısı **withdrawn** olduğu için dismissed; kod bağımlılığı değiştirilmedi.
 Android SDK/JDK/adb/emulator `D:\Android` altında; AVD `cgp_uat` hazır; `expo-dev-client` eklendi.

@@ -1,6 +1,6 @@
 # 49 — 1.11.2 Güvenlik Yaması: Denetim Raporu Erişimi
 
-**Tarih:** 30.11.2026 · **Sürüm:** 1.11.2 · **Durum:** Yayına hazır · **Tür:** Güvenlik yaması
+**Tarih:** 30.11.2026 · **Sürüm:** 1.11.2 · **Durum:** Yayınlandı · **Tür:** Güvenlik yaması
 
 ## 1. Özet
 
@@ -56,6 +56,12 @@ istiyor, masaüstü/web/mobil arayüzleri de rapor türünü tüm rollere göste
 - `web`: `next build` → başarılı
 - `mobile`: `tsc --noEmit` → başarılı
 - CI: `.NET`, Web, Web Playwright, Mobile kontrolleri yeşil.
+- Release: [v1.11.2](https://github.com/cgportakal/CgpRandevuTakip/releases/tag/v1.11.2)
+  Setup asseti indirildi; `SHA256SUMS.txt` ile eşleşti
+  (`5661f0f3c99a9cab04b8494ab89b703df3e43e076cc0c44a6494780062798af2`).
+- İlk Release denemesi `installer/CGP-RandevuTakip.iss` içindeki sabit `MyAppVersion` yüzünden
+  durdu; `Kurulum-Olustur.ps1` artık `-Version` değerini ISCC'ye `/DMyAppVersion` olarak
+  geçiriyor ve `.iss` varsayılanı 1.11.2. Etiket yeniden oluşturulup Release yeşil alındı.
 
 ## 7. İlgili dosyalar
 
