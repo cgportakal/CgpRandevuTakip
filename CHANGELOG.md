@@ -20,6 +20,8 @@ sürümleme: [SemVer](https://semver.org/lang/tr/).
 
 ### Paket
 - **Setup-only** sürüm; taşınabilir ZIP yayınlanmadı (son portable **1.11.0**).
+- Kurulum betiği `-Version` değerini Inno Setup'a `MyAppVersion` olarak geçirir; `.iss`
+  içindeki varsayılan da 1.11.2'dir.
 
 ## [1.11.1] — 2026-11-23 · API push dayanıklılığı
 

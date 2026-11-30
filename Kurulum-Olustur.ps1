@@ -121,7 +121,7 @@ if ($iscc) {
     Write-Host "[CGP] Kurulum EXE'si oluşturuluyor: $iscc"
     Push-Location $root
     try {
-        & $iscc "installer\CGP-RandevuTakip.iss"
+        & $iscc "/DMyAppVersion=$Version" "installer\CGP-RandevuTakip.iss"
         if ($LASTEXITCODE -ne 0) { throw "Inno Setup derlemesi başarısız." }
     }
     finally {

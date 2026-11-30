@@ -36,6 +36,10 @@ veya sertifika `Cert:\CurrentUser\My` içine kurulduysa:
 .\Kurulum-Olustur.ps1 -Version 1.6.0 -Portable -CertificateThumbprint "ABCDEF..."
 ```
 
+`-Version` değeri Inno Setup'a `/DMyAppVersion=<sürüm>` olarak geçirilir; `installer/CGP-RandevuTakip.iss`
+içindeki `MyAppVersion` varsayılanı yalnızca betik dışından derleme içindir. Yeni sürümde iki değeri
+birlikte güncelleyin: `Kurulum-Olustur.ps1` varsayılanı ve `.iss` varsayılanı.
+
 İmzalama sırası:
 1. `dotnet publish`
 2. Uygulama EXE imzalanır
