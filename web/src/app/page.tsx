@@ -279,7 +279,7 @@ export default function Page() {
           {view === 'today' ? (
             <TodayView manifest={manifest} online={online} />
           ) : view === 'reports' ? (
-            <ReportsView manifest={manifest} online={online} />
+            <ReportsView manifest={manifest} online={online} isAdmin={session.user.role === 'Admin'} />
           ) : (
             <ContentAdminView online={online} />
           )}

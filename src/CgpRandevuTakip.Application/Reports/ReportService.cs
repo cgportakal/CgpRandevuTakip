@@ -78,7 +78,8 @@ public sealed class ReportService : IReportService
                 break;
 
             case ReportKind.AuditActivity:
-                audit = await BuildAuditActivityAsync(loaded.Query);
+                if (_currentUser.IsInRole(UserRole.Admin))
+                    audit = await BuildAuditActivityAsync(loaded.Query);
                 break;
         }
 

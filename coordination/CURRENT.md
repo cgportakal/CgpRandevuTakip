@@ -1,14 +1,19 @@
 # CURRENT — Devir Durumu
 
-**Son güncelleme:** 2026-11-23 10:05 (UTC+3)
+**Son güncelleme:** 2026-11-30 (UTC+3)
 **Son commit:** Güncel hash için `git log -1 --oneline` (bu dosya commit edildikçe değişir)
 **Dal:** `master` (origin ile eşit)
 **Durum:** **1.11.1 yayında** — 1.11.0 masaüstü + Mobil 1.1.0 + 1.11.1 API yaması.
-**438/438** .NET testi; web `next build`; mobil `tsc`; web Playwright; masaüstü
+**440/440** .NET testi; web `next build`; mobil `tsc`; web Playwright; masaüstü
 1.11.0 manuel UAT; Samsung S21 Maestro UAT. Kurulu sürüm **1.11.1**.
 Kalan: **iOS UAT**; online barındırma ertelendi.
 
 ## Bu turda tamamlanan
+
+- **Denetim raporu yönetici kısıtlaması:** Raporlar → Denetim (`AuditActivity`) artık yalnızca
+  Yönetici'ye açık. `ReportService` Admin olmayan kullanıcıda `AuditActivity` üretmiyor (API ve
+  yerel yol aynı); masaüstü, web ve mobil rapor türü listelerinden "Denetim" gizlendi. Denetim
+  Kaydı sayfası zaten yalnızca Admin'e açıktı. Test: Sekreter ve Görüşmeci için 2 yeni vaka.
 
 - **1.11.1 yayını:** `v1.11.1` GitHub Release (Setup-only). Assetler: Setup (~67,2 MB),
   Dev.cer, SHA256SUMS, version-policy (`latestDesktopVersion/latestWebVersion: 1.11.1`).

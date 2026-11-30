@@ -16,6 +16,7 @@ import { colors, radius, spacing } from '../theme';
 
 type Props = {
   onBack: () => void;
+  isAdmin: boolean;
 };
 
 const kinds: { value: ReportKind; label: string }[] = [
@@ -36,7 +37,7 @@ function key(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function ReportsScreen({ onBack }: Props) {
+export function ReportsScreen({ onBack, isAdmin }: Props) {
   const netInfo = useNetInfo();
   const online = netInfo.isConnected !== false;
 
@@ -92,17 +93,19 @@ export function ReportsScreen({ onBack }: Props) {
       <ScrollView contentContainerStyle={styles.body}>
         <Text style={styles.label}>Rapor türü</Text>
         <View style={styles.chips}>
-          {kinds.map((item) => (
-            <TouchableOpacity
-              key={item.value}
-              onPress={() => selectKind(item.value)}
-              style={[styles.chip, item.value === kind ? styles.chipSelected : null]}
-            >
-              <Text style={[styles.chipText, item.value === kind ? styles.chipTextSelected : null]}>
-                {item.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
+          {kinds
+            .filter((item) => isAdmin || item.value !== 'AuditActivity')
+            .map((item) => (
+              <TouchableOpacity
+                key={item.value}
+                onPress={() => selectKind(item.value)}
+                style={[styles.chip, item.value === kind ? styles.chipSelected : null]}
+              >
+                <Text style={[styles.chipText, item.value === kind ? styles.chipTextSelected : null]}>
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
         </View>
 
         {kind === 'PersonHistory' ? (

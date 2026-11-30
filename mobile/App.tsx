@@ -163,7 +163,7 @@ export default function App() {
         );
 
       case 'reports':
-        return <ReportsScreen onBack={() => setScreen({ name: 'today' })} />;
+        return <ReportsScreen isAdmin={user?.role === 'Admin'} onBack={() => setScreen({ name: 'today' })} />;
 
       default:
         return (

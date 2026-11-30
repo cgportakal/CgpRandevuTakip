@@ -9,6 +9,7 @@ import type { ContentManifest, ReportKind, ReportResult, ReportSummary } from '@
 type Props = {
   manifest: ContentManifest | null;
   online: boolean;
+  isAdmin: boolean;
 };
 
 const kinds: { value: ReportKind; label: string }[] = [
@@ -21,7 +22,7 @@ const kinds: { value: ReportKind; label: string }[] = [
   { value: 'AuditActivity', label: 'Denetim' },
 ];
 
-export function ReportsView({ manifest, online }: Props) {
+export function ReportsView({ manifest, online, isAdmin }: Props) {
   const initial = firstNameMonthRange();
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
@@ -221,15 +222,17 @@ export function ReportsView({ manifest, online }: Props) {
       <div className="card">
         <div className="toolbar">
           <div className="tabs">
-            {kinds.map((item) => (
-              <button
-                key={item.value}
-                className={`tab ${kind === item.value ? 'active' : ''}`}
-                onClick={() => setKind(item.value)}
-              >
-                {item.label}
-              </button>
-            ))}
+            {kinds
+              .filter((item) => isAdmin || item.value !== 'AuditActivity')
+              .map((item) => (
+                <button
+                  key={item.value}
+                  className={`tab ${kind === item.value ? 'active' : ''}`}
+                  onClick={() => setKind(item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
           </div>
 
           {kind === 'PersonHistory' ? (
