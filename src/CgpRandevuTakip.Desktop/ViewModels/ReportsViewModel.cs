@@ -93,9 +93,11 @@ public partial class ReportsViewModel : ObservableObject
             new(ReportKind.CategoryTrend, "Kategori"),
             new(ReportKind.Attendance, "Katılım"),
             new(ReportKind.Repeat, "Tekrar"),
-            new(ReportKind.PersonHistory, "Kişi geçmişi"),
-            new(ReportKind.AuditActivity, "Denetim")
+            new(ReportKind.PersonHistory, "Kişi geçmişi")
         };
+
+        if (_currentUser.IsInRole(UserRole.Admin))
+            ReportKinds.Add(new(ReportKind.AuditActivity, "Denetim"));
 
         _selectedKind = ReportKinds[0];
 

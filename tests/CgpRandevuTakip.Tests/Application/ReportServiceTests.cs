@@ -394,6 +394,7 @@ public class ReportServiceTests
     public async Task GetReport_AuditActivity_GroupsActions()
     {
         using var sut = await CreateSeededAsync();
+        sut.SignInAs(UserRole.Admin);
 
         using (var db = sut.Db.CreateContext())
         {
@@ -427,6 +428,33 @@ public class ReportServiceTests
         Assert.NotNull(result.AuditActivity);
         Assert.Equal(3, result.AuditActivity!.Total);
         Assert.Equal(2, result.AuditActivity.Actions.Single(x => x.ActionName.Contains("Giriş")).Count);
+    }
+
+    [Theory]
+    [InlineData(UserRole.Secretary)]
+    [InlineData(UserRole.Host)]
+    public async Task GetReport_AuditActivity_HiddenForNonAdmin(UserRole role)
+    {
+        using var sut = await CreateSeededAsync();
+        sut.SignInAs(role, role == UserRole.Host ? sut.HostB.Id : null);
+
+        using (var db = sut.Db.CreateContext())
+        {
+            db.AuditLogs.Add(new AuditLog
+            {
+                CreatedAtUtc = NowUtc,
+                UserId = sut.HostA.Id,
+                Action = AuditAction.AppointmentCreated
+            });
+
+            await db.SaveChangesAsync();
+        }
+
+        var result = await sut.Service.GetReportAsync(
+            ReportKind.AuditActivity,
+            new ReportQuery(new DateTime(2026, 11, 1), new DateTime(2026, 11, 30)));
+
+        Assert.Null(result.AuditActivity);
     }
 
     [Fact]
