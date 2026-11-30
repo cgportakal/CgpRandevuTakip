@@ -1,4 +1,4 @@
-export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? '1.11.1';
+export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? '1.11.2';
 
 function parseVersion(value: string | null | undefined): number[] {
   if (!value) return [0, 0, 0];

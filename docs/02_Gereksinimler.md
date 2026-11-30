@@ -218,7 +218,7 @@ benzersiz bir kimlik taşır ve test/sprint ile izlenebilir.
 | FR-AUD-01 | Giriş, görüşme ekle/düzenle/sil/geri al, sonuç, yedek/geri yükleme, ayar değişikliği kaydedilir. | P1 |
 | FR-AUD-02 | Kayıt: kullanıcı, zaman, işlem, varlık türü/id, özet. | P1 |
 | FR-AUD-03 | Denetim kaydı arayüzden değiştirilemez/silinemez. | P1 |
-| FR-AUD-04 | Yönetici filtreleyerek görüntüler. | P1 |
+| FR-AUD-04 | Denetim kaydını yalnızca yönetici filtreleyerek görüntüler; rapor ve dışa aktarma yolları dahil diğer roller erişemez. | P1 |
 
 ---
 

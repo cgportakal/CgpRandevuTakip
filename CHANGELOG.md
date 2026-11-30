@@ -3,6 +3,24 @@
 Tüm önemli değişiklikler bu dosyada tutulur. Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/),
 sürümleme: [SemVer](https://semver.org/lang/tr/).
 
+## [1.11.2] — 2026-11-30 · Denetim raporu güvenlik yaması
+
+### Güvenlik
+- **Denetim raporu erişimi:** `AuditActivity` raporu daha önce oturum açmış tüm rollerden
+  alınabiliyordu. Artık `ReportService` bu raporu yalnızca `Admin` rolü için üretiyor; API
+  (`GET /v1/reports/kind/AuditActivity`) ve masaüstü yerel yolu aynı kuralı uygular.
+  Sekreter ve Görüşmeci rolleri denetim kayıtlarını rapor veya Excel dışa aktarma ile göremez.
+- Masaüstü, web ve mobil rapor türü listelerinde "Denetim" yalnızca yöneticiye gösterilir.
+  Denetim Kaydı sayfası zaten yalnızca yöneticiye açıktı.
+- Ayrıntılar: [docs/49](docs/49_Guvenlik_Yamasi_1.11.2.md).
+
+### Doğrulama
+- **440/440** .NET testi (Sekreter ve Görüşmeci için 2 yeni denetim raporu testi); web
+  `next build`; mobil `tsc`; CI ve web Playwright yeşil.
+
+### Paket
+- **Setup-only** sürüm; taşınabilir ZIP yayınlanmadı (son portable **1.11.0**).
+
 ## [1.11.1] — 2026-11-23 · API push dayanıklılığı
 
 ### Düzeltildi

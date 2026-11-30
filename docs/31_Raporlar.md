@@ -59,7 +59,7 @@ Sayfadaki **Rapor türü** seçicisiyle aynı tarih aralığında farklı raporl
 | Katılım | Gün bazında geldi, tamamlandı, gelmedi, iptal, ertelendi, planlandı |
 | Tekrar görüşme | Birden fazla gelen veya "tekrar" işaretli kişiler, son görüşme ve aralık |
 | Kişi geçmişi | Ad/telefon aramasıyla kişilerin tüm görüşme geçmişi |
-| Denetim / aktivite | Aksiyon bazında adetler ve son 100 denetim kaydı (yalnızca yönetici verisi) |
+| Denetim / aktivite | Aksiyon bazında adetler ve son 100 denetim kaydı (yalnızca yönetici; diğer rollerde rapor türü gizlenir ve API boş sonuç döndürür) |
 
 API karşılığı: `GET /v1/reports/summary` ve `GET /v1/reports/kind/{kind}` (kind: `Summary`,
 `HostPerformance`, `CategoryTrend`, `Attendance`, `Repeat`, `PersonHistory`, `AuditActivity`).
