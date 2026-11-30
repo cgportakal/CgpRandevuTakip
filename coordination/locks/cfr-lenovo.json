@@ -1,9 +1,0 @@
-{
-  "machine": "cfr-lenovo",
-  "agent": "opencode",
-  "task": "1.11.2 guvenlik yamasi",
-  "branch": "agent/cfr-lenovo/release-1.11.2",
-  "files": [],
-  "startedAt": "2026-11-30T06:50:51.699Z",
-  "host": "CFR-LENOVO"
-}
