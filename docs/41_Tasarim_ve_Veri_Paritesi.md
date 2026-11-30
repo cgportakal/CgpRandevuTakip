@@ -63,6 +63,9 @@ Rapor türleri ve etiketleri (`design/tokens.json` → `reports`):
 | `PersonHistory` | Kişi geçmişi |
 | `AuditActivity` | Denetim |
 
+`AuditActivity` her üç istemcide yalnızca Yönetici rolüne gösterilir; API de diğer rollerde
+boş sonuç döndürür (1.11.2 güvenlik yaması).
+
 ## 4. Veri mimarisi kararı
 
 **API tek doğruluk kaynağıdır.** Web ve mobil bunu zaten kullanır. Masaüstü için seçilen model:

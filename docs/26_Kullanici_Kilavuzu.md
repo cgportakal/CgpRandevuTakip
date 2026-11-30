@@ -31,7 +31,7 @@
 - Üstteki kartlar toplam görüşme, tamamlanma, gelmedi ve iptal oranları ile ortalama/toplam süreyi gösterir.
 - Grafik 31 güne kadar günlük, daha uzun aralıkta aylık dağılım verir.
 - Kategori ve görüşmeci tabloları ile saat yoğunluğu alt bölümlerde yer alır.
-- **Rapor türü** seçicisiyle görüşmeci performansı, kategori trendi, katılım, tekrar görüşme, kişi geçmişi ve denetim raporları açılır.
+- **Rapor türü** seçicisiyle görüşmeci performansı, kategori trendi, katılım, tekrar görüşme, kişi geçmişi ve denetim raporları açılır. **Denetim** yalnızca yöneticiye görünür.
 - **Kişi geçmişi** raporunda ad veya telefonla arama yapılır.
 - **Excel**, **CSV** ve **PDF** düğmeleriyle rapor kaydedilir. Excel'de rapor türüne özel sayfalar bulunur; CSV, Excel'de Türkçe karakterler bozulmadan açılır.
 - Silinmiş görüşmeler rapora girmez.
